@@ -7,6 +7,7 @@ initReactDevise({
   clientResourceName: 'customers',
   apiResourceName: 'api/auth',
   apiHost: 'http://auth.example.com',
+  defaultViewPluginSettings: myDefaultViewPluginSettings,
   viewPlugins: myPlugins,
   messages: customMessages
 });
