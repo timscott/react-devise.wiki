@@ -60,6 +60,27 @@ View plugins are merged in order *after* the default plugin. So in the code samp
 
 To understand how a plugin is constructed is, look at React Devise's [default plugin](https://github.com/timscott/react-devise/blob/master/src/config/viewPluginPlain.js).
 
+### Using With Styled Components
+
+React Devise plays nicely with [styled-components](https://github.com/styled-components/styled-components). For example, `UnstlyedList` (in the prior code sample) might be:
+
+```js
+import styled from 'styled-components';
+
+const UnstyledList = styled.ul`
+  list-style: none;
+  padding: 0;
+  a {
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+`;
+
+export default UnstyledList;
+```
+
 ## Custom Views
 
 You can replace any or all built-in views with custom views. Specify custom views in the `routes` configuration. In the following example, `MyFancySignupForm` is a custom component that you have created in your app. 
