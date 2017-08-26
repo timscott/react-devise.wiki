@@ -24,6 +24,8 @@ const store = createStore(
 
 ## Set Up Routes
 
+Inside your router, call `authRoutes` to add routing for React Devise.
+
 ```js
 import {Provider} from 'react-redux';
 import {Router, Route, Switch} from 'react-router-dom';
@@ -49,7 +51,7 @@ const App = () => {
 
 ### Set up Auth Routes
 
-In the preceding code example, `authRoutes` is called to add all React Devise routes to the enclosing router. It takes two optional arguments:
+The `authRoutes` function takes two optional arguments:
 
 | Arg         | Default                      | Description                                                                                                                      |
 |-------------|------------------------------|----------------------------------------------------------------------------------------------------------------------------------|
@@ -74,6 +76,6 @@ In the preceding code example, `/products` is a private route, meaning an unauth
 />
 ```
 
-IMPORTANT: `redirectTo` is a react-router [location](https://reacttraining.com/react-router/web/api/Redirect) which defaults to the login route. However, keep in mind that the login component redirects to the referrer when `currentUser.isLoggedIn` equals `true`. This can ___cause a redirect loop___. So if you are going to provide a custom `authorize` function, you should probably include a `redirectTo` other than the login route.
+IMPORTANT: `redirectTo` is a react-router [location](https://reacttraining.com/react-router/web/api/Redirect) which defaults to the login route. However, keep in mind that the login component redirects to the referrer when `currentUser.isLoggedIn` equals `true`. This can ___cause a redirect loop___. So if you are going to provide a custom `authorize` function, you will want to include a `redirectTo` other than the login route.
 
 > **ATTENTION**: _`PrivateRoute` does **not** protect your server. It only prevents routing to client components. It would be very easy for a user to circumvent. Your server must handle authorization of any calls that originate from private routes or anywhere in your client application._
