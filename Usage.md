@@ -1,24 +1,18 @@
-1. Call `initReactDevise` as early as possible in your application, and before using any other part of React Devise. This function returns a function which returns the config object.
+## Initialize React Devise
 
-2. Add `reactDeviseReducers` to your store.
+Call `initReactDevise` as early as possible in your application, and before using any other part of React Devise. This function returns a function which returns the config object.
 
-3. Within the `Router` element call `authRoutes`. `authRoutes` takes two arguments:
+```js
+import {initReactDevise} from 'react-devise';
 
-| Arg         | Default                      | Description                                                                                                                      |
-|-------------|------------------------------|----------------------------------------------------------------------------------------------------------------------------------|
-| `wrapper`   | `Route`                      | Useful when you have a higher order component that wraps routes with a layout, for example.                                      |
-| `notFound`  | `() => <div>Not Found</div>` | The component to render when the route matches the top level route (e.g., `/users`) but does not match any nested route. |
+const getConfig = initReactDevise();
+```
+## Configure Your Store
 
 ```js
 import {createStore, combineReducers} from 'redux';
-import {Provider} from 'react-redux';
-import {Router, Route, Switch} from 'react-router-dom';
-import createBrowserHistory from 'history/createBrowserHistory';
 import reducers from './reducers'
-import {initReactDevise, authRoutes, PrivateRoute} from 'react-devise';
 import reactDeviseReducers from 'react-devise/lib/reducers';
-
-const {clientResourceName} = initReactDevise()();
 
 const store = createStore(
   combineReducers({
@@ -26,6 +20,16 @@ const store = createStore(
     ...reactDeviseReducers
   })
 );
+```
+
+## Set Up Routes
+
+```js
+import {Provider} from 'react-redux';
+import {Router, Route, Switch} from 'react-router-dom';
+import createBrowserHistory from 'history/createBrowserHistory';
+import reducers from './reducers'
+import {authRoutes, PrivateRoute} from 'react-devise';
 
 const App = () => {
   return (
@@ -34,7 +38,7 @@ const App = () => {
         <Switch>
           <PrivateRoute exact path="/products" component={Products} />
           <Route exact path="/" component={Home} />
-          {authRoutes({notFoundComponent: NotFound})}
+          {authRoutes({notFound: NotFound, wrapper: WithAuthLayout})}
           <Route component={NotFound} />
         </Switch>
       </Router>
@@ -43,14 +47,22 @@ const App = () => {
 }
 ```
 
-## PrivateRoute
+### Set up Auth Routes
 
-Use `PrivateRoute` for any route that requires authorization. If the user visits a private route while not authorized, he will be redirected to the login route.
+In the preceding code example, `authRoutes` is called to add all React Devise routes to the enclosing router. It takes two optional arguments:
 
-By default `PrivateRoute` uses `currentUser.isLoggedIn` to decide if the user is authorized. You can override this with the `authorize` prop, a function that returns an object in the form `{authorized, redirectTo}`.
+| Arg         | Default                      | Description                                                                                                                      |
+|-------------|------------------------------|----------------------------------------------------------------------------------------------------------------------------------|
+| `wrapper`   | `Route`                      | You may want wrap all auth routes with a higher order component, for example, to apply a common layout.                                      |
+| `notFound`  | `() => <div>Not Found</div>` | This component will render if the current route matches the base path (e.g., `/users`), but does not match any exact route. So when a user visits a path like `/users/so-such-route`, the `notFound` component will render. |
+
+### PrivateRoute
+
+In the preceding code example, `/products` is a private route, meaning an unauthenticated request to this route will redirect to the login route. By default `PrivateRoute` uses `currentUser.isLoggedIn` to decide if the user is authorized. You can override this with the `authorize` prop, a function that returns an object in the form of `{authorized, redirectTo}`.
 
 ```js
-<PrivateRoute exact
+<PrivateRoute 
+  exact
   path="/admin"
   component={Admin}
   authorize={currentUser => {{
@@ -62,6 +74,6 @@ By default `PrivateRoute` uses `currentUser.isLoggedIn` to decide if the user is
 />
 ```
 
-`redirectTo` is a react-router [location](https://reacttraining.com/react-router/web/api/Redirect) which defaults to the login route. However, keep in mind that the login component redirects to the referrer when `currentUser.isLoggedIn` equals `true`. This can ___cause a redirect loop___. So normally you should provide a custom unauthorized route.
+IMPORTANT: `redirectTo` is a react-router [location](https://reacttraining.com/react-router/web/api/Redirect) which defaults to the login route. However, keep in mind that the login component redirects to the referrer when `currentUser.isLoggedIn` equals `true`. This can ___cause a redirect loop___. So if you are going to provide a custom `authorize` function, you should probably include a `redirectTo` other than the login route.
 
 > **ATTENTION**: _`PrivateRoute` does **not** protect your server. It only prevents routing to client components. It would be very easy for a user to circumvent. Your server must handle authorization of any calls that originate from private routes or anywhere in your client application._
