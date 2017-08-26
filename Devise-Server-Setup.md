@@ -1,5 +1,3 @@
-# Devise Server Setup
-
 Eventually we want to create a gem to avoid repeating a lot of boilerplate. For now, you have to set it up yourself.
 
 ## JWT Authentication
