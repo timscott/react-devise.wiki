@@ -1,6 +1,9 @@
-When using a client for data access, the client needs a way to get your auth token. React Devise provides middleware to add authentication to all requests. 
+Your API client needs a way to include the auth token in each request. React Devise provides middleware for this purpose. 
+The function `addAuthorizationHeaderToRequest` takes `request` as a parameter and adds to it an Authorization header with the auth token. It takes a `next` callback as a second optional parameter.
 
-Here's an example of how to use React Devise middleware with with [Apollo](https://github.com/apollographql/apollo):
+## Use With Apollo
+
+This middleware is particularly useful when using a third party client like [Apollo](https://github.com/apollographql/apollo):
 
 ```js
 import ApolloClient, {createNetworkInterface} from 'apollo-client';
@@ -14,5 +17,3 @@ networkInterface.use([{
   applyMiddleware: addAuthorizationHeaderToRequest
 }]);
 ```
-
-`addAuthorizationHeaderToRequest` takes a `request` and an optional `next` callback.
