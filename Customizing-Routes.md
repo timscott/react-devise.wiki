@@ -1,6 +1,7 @@
 A route contains three field:
 
 | Field     | Purpose                                            |
+|-----------|----------------------------------------------------|
 | path      | The url path                                       |
 | linkText  | The text used in the link when you use `AuthLinks` |
 | component | The react component that renders for the route     |
