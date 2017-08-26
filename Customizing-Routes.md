@@ -1,38 +1,33 @@
-Given that the default value of `clientResourceName` is "users", the [default auth routes](https://github.com/timscott/react-devise/blob/master/src/config/defaultRoutes.js) are:
+A route contains three field:
 
-* /users/login
-* /users/sign-up/
-* /users/confirmation/new
-* /users/confirmation
-* /users/password/new
-* /users/password/edit
+| Field     | Purpose                                            |
+| path      | The url path                                       |
+| linkText  | The text used in the link when you use `AuthLinks` |
+| component | The react component that renders for the route     |
 
-You can customize the auth routes:
+Out of the box, React Devise ships with [default routes](https://github.com/timscott/react-devise/blob/master/src/config/defaultRoutes.js). You can fully customize these upon initialization. For example, to change the path for the signup route:
 
 ```js
 initReactDevise({
   // other config
   routes: {
     signup: {
-      component: MyFancySignupForm,
-      path: '/signup-for-fun-and-profit',
-      linkText: 'Hey, Signup Now!'
+      path: '/signup-for-fun-and-profit'
     }
   }
 });
 ```
 
-Custom routes are deep merged with the defaults, so you only need to specify the properties you want to change. Say for example you're happy with the default path and link text for the signup route, but you want to use a custom view component:
+Custom routes are deep merged with the defaults, so you only need to specify the properties you want to change. Say for example you're happy with the default path for the signup route, but you want to use a custom view component and link text:
 
 ```js
 initReactDevise({
   // other config
   routes: {
     signup: {
+      linkText: 'Hey, Signup Now!',
       component: MyFancySignupForm
     }
   }
 });
 ```
-
-This provides a way to replace the built-in views with completely custom views. Similar to server-rendered Devise, it's probably easiest to start with a copy of the [built-in views](https://github.com/timscott/react-devise/tree/master/src/views).
