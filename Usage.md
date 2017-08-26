@@ -1,5 +1,3 @@
-# Usage
-
 1. Call `initReactDevise` as early as possible in your application, and before using any other part of React Devise. This function returns a function which returns the config object.
 
 2. Add `reactDeviseReducers` to your store.
