@@ -24,7 +24,19 @@ const store = createStore(
 
 ## Set Up Routes
 
-Inside your router, call `authRoutes` to add routing for React Devise.
+React Devise supports the following client routes (which are [configurable](Customizing-Routes)):
+
+| Name                 | Default Path            |
+|----------------------|-------------------------|
+| login                | /users/login            |
+| signup               | /users/sign-up          |
+| requestReconfirm     | /users/confirmation/new |
+| confirm              | /users/confirmation     |
+| requestResetPassword | /users/password/new     |
+| resetPassword        | /users/password/edit    |
+| editUser             | /users                  |
+
+Call `authRoutes` inside your router to add these routes.
 
 ```js
 import {Provider} from 'react-redux';
@@ -48,8 +60,6 @@ const App = () => {
   );
 }
 ```
-
-### Set up Auth Routes
 
 The `authRoutes` function takes two optional arguments:
 
