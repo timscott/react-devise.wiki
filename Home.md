@@ -9,5 +9,5 @@
 * [Middleware for Clients](Middleware-for-Clients)
 * [Devise Server Setup](Devise-Server-Setup)
 * Reference App
-  * [The code](https://github.com/timscott/react-devise-sample)
+  * [The Code](https://github.com/timscott/react-devise-sample)
   * [Demo on Heroku](http://react-devise-sample.herokuapp.com/)
