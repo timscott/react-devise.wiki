@@ -1,7 +1,35 @@
-React Devise provides two ways to customize views:
+React Devise provides three ways to customize views:
 
+* configure the default view plugin
 * customize built-in views with plugins
 * replace some or all of them with custom views.
+
+## Configure the Default View Plugin
+
+```js
+initReactDevise({
+  // other config
+  defaultViewPluginSettings: {
+    formProps = {
+      className: 'my-auth-form'
+    },
+    fieldErrorProps = {
+      className: 'auth-field-error',
+      style: {
+        color: 'red'
+      }
+    },
+    fieldWarningProps = {
+      className: 'auth-field-warning',
+      style: {
+        fontWeight: 'bold'
+      }
+    },
+  }
+});
+```
+
+To see the available settings, look at the [default plugin]( https://github.com/timscott/react-devise/blob/master/src/config/viewPluginPlain.js).
 
 ## Customize Built-In Views with Plugins
 
