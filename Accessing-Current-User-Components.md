@@ -3,7 +3,7 @@ To access `currentUser` in your components, just access it from the store as any
 import React from 'react';
 import {connect} from 'react-redux';
 
-const Home = ({currentUser, auth: {AuthLinks}}) => {
+const Home = ({currentUser}) => {
   return (
     <div>
       <h1>Welcome {currentUser.email}</h1>
@@ -11,7 +11,7 @@ const Home = ({currentUser, auth: {AuthLinks}}) => {
   );
 };
 
-export default connect( state => {
+export default connect(state => {
   return {
     currentUser: state.currentUser
   };
