@@ -30,7 +30,7 @@ initReactDevise({
 });
 ```
 
-To understand how a plugin is constructed is, look at React Devise's [default plugin](https://github.com/timscott/react-devise/blob/master/src/config/viewPluginPlain.js).
+View plugins are merged in order *after* the default plugin. Taking the code sample above, `myCustomPlugin supersede `ReactDeviseMaterialUI` plugin, which in turn supersede the default plugin. To understand how a plugin is constructed is, look at React Devise's [default plugin](https://github.com/timscott/react-devise/blob/master/src/config/viewPluginPlain.js).
 
 ## Custom Views
 
