@@ -14,13 +14,11 @@ initReactDevise({
       className: 'my-auth-form'
     },
     fieldErrorProps = {
-      className: 'auth-field-error',
       style: {
-        color: 'red'
+        fontWeight: 'bold'
       }
     },
     fieldWarningProps = {
-      className: 'auth-field-warning',
       style: {
         fontWeight: 'bold'
       }
