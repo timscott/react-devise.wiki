@@ -1,6 +1,6 @@
 * [Usage](Usage)
 * Customization
-  * [How To](Customization)
+  * [Basics](Customization)
   * [Routes](Customizing-Routes)
   * [Views](Custom-Views)
 * [Accessing Configuration in Your Components](Accessing-Configuration-in-Your-Components)
