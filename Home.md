@@ -1,8 +1,8 @@
 * [Usage](Usage)
 * Customization
-  * [Basics](Customization)
+  * [Basics](Customization-Basics)
   * [Routes](Customizing-Routes)
-  * [Views](Custom-Views)
+  * [Views](Customizing-Views)
 * [Accessing Configuration in Your Components](Accessing-Configuration-in-Your-Components)
 * [Middleware for Clients](Middleware-for-Clients)
 * [Devise Server Setup](Devise-Server-Setup)
