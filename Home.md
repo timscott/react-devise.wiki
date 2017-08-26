@@ -1,5 +1,3 @@
-## Topics
-
 * [Usage](Usage)
 * [Basic Customization](Basic-Customization)
 * [Customizing Routes](Customizing-Routes)
