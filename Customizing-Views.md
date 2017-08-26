@@ -1,7 +1,7 @@
 React Devise provides three ways to customize views:
 
 * configure the default view plugin
-* customize built-in views with plugins
+* customize built-in views with custom view plugins
 * replace some or all of them with custom views.
 
 ## Configure the Default View Plugin
