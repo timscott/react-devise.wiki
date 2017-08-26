@@ -1,4 +1,4 @@
-A route contains three fields:
+A route is configuration object consisting of three fields:
 
 | Field     | Purpose                                            |
 |-----------|----------------------------------------------------|
