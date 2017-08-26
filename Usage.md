@@ -36,7 +36,7 @@ React Devise supports the following client routes (which are [configurable](Cust
 | resetPassword        | /users/password/edit    |
 | editUser             | /users                  |
 
-Call `authRoutes` inside your router to add these routes.
+To to add these routes, call `authRoutes` inside your router:
 
 ```js
 import {Provider} from 'react-redux';
