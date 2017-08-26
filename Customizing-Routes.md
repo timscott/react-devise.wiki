@@ -1,4 +1,4 @@
-A route contains three field:
+A route contains three fields:
 
 | Field     | Purpose                                            |
 |-----------|----------------------------------------------------|
