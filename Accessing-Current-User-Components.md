@@ -11,9 +11,11 @@ const Home = ({currentUser}) => {
   );
 };
 
-export default connect(state => {
+const mapStateToProps = state => {
   return {
     currentUser: state.currentUser
   };
-})(Home);
+};
+
+export default connect(mapStateToProps)(Home);
 ```
