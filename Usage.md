@@ -90,4 +90,4 @@ IMPORTANT: `redirectTo` is a react-router [location](https://reacttraining.com/r
 
 > **ATTENTION**: _`PrivateRoute` does **not** protect your server. It only prevents routing to client components. It would be very easy for a user to circumvent. Your server must handle authorization of any calls that originate from private routes or anywhere in your client application._
 
-[NEXT: Customization Basics >>](Customization)
+[NEXT: Customization Basics >](Customization)
