@@ -65,7 +65,7 @@ The `authRoutes` function takes two optional arguments:
 
 | Arg                  | Default                      | Description                                                                                                                      |
 |----------------------|------------------------------|----------------------------------------------------------------------------------------------------------------------------------|
-| `wrapper`            | `Route`                      | You may want wrap all auth routes with a higher order component, for example, to apply a common layout.                                      |
+| `wrapper`            | `Route`                      | You may want wrap all auth routes with a higher order component, for example, to apply a common layout. The `wrapper` is not applied to `notFoundComponent`. |
 | `notFoundComponent`  | `() => <div>Not Found</div>` | This component will render if the current route matches the base path (e.g., `/users`), but does not match any exact route. So when a user visits a path like `/users/so-such-route`, the `notFoundComponent` will render. |
 
 ### PrivateRoute
