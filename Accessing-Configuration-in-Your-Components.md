@@ -16,5 +16,4 @@ const Home = ({auth: {AuthLinks}}) => {
 export default withAuth(Home);
 ```
 
-
 [NEXT: Middleware for Clients >](Middleware-for-Clients)
