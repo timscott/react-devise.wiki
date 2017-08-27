@@ -77,12 +77,12 @@ In the preceding code example, `/products` is a private route, meaning an unauth
   exact
   path="/admin"
   component={Admin}
-  authorize={currentUser => {{
+  authorize={currentUser => ({
     authorized: currentUser.isAdmin,
     redirectTo: {
       pathname: '/unauthorized'
     }
-  }}
+  })
 />
 ```
 
