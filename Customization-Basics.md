@@ -22,7 +22,4 @@ initReactDevise({
 | `defaultViewPluginSettings` | {}            | To customize the default plugin, provide a settings object. This can be used in conjunction with custom plugins or without them. [[More](Customizing-Views)]|
 | `messages`                  | {}            | Override the default messages used by React Devise. Default messages are [here](https://github.com/timscott/react-devise/blob/master/src/config/defaultMessages.js). |
 
-## Details
-
-* [Customizing Routes](Customizing-Routes)
-* [Customization Views](Customizing-Views)
+[NEXT: Customizing Routes >](Customizing-Routes)
