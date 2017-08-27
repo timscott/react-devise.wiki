@@ -99,3 +99,5 @@ initReactDevise({
 ```
 
 To customize views, consider copy-pasting the [built-in views](https://github.com/timscott/react-devise/tree/master/src/views) as a starting point.
+
+[NEXT: Accessing-Current-User-Components >](Accessing-Current-User-Components)
