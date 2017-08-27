@@ -52,7 +52,7 @@ const App = () => {
         <Switch>
           <PrivateRoute exact path="/products" component={Products} />
           <Route exact path="/" component={Home} />
-          {authRoutes({notFound: NotFound, wrapper: WithAuthLayout})}
+          {authRoutes({wrapper: WithAuthLayout, notFoundComponent: NotFound})}
           <Route component={NotFound} />
         </Switch>
       </Router>
