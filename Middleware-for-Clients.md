@@ -17,3 +17,5 @@ networkInterface.use([{
   applyMiddleware: addAuthorizationHeaderToRequest
 }]);
 ```
+
+[NEXT: Devise Server Setup >](Devise-Server-Setup)
