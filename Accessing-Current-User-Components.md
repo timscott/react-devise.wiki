@@ -19,3 +19,5 @@ const mapStateToProps = state => {
 
 export default connect(mapStateToProps)(Home);
 ```
+
+[NEXT: Accessing Configuration in Your Components >](Accessing-Configuration-in-Your-Components)
