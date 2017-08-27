@@ -1,5 +1,5 @@
 Your API client needs a way to include the auth token in each request. React Devise provides middleware for this purpose. 
-The function `addAuthorizationHeaderToRequest` takes `request` as a parameter and adds to it an Authorization header with the auth token. It takes a `next` callback as a second optional parameter.
+The function `addAuthorizationHeaderToRequest` takes `request` as a parameter and adds to it an Authorization header with the auth token. It also, takes a `next` callback as a second optional parameter.
 
 ## Use With Apollo
 
